@@ -1,0 +1,13 @@
+Modelo,Conjunto,Metrica,Valor,IC_inferior,IC_superior
+Naive Bayes,Todas,F1-score,0.85226,0.838073,0.866221
+Naive Bayes,Todas,Acuracia,0.852652,0.838248,0.866676
+Naive Bayes,Todas,Revocacao,0.852652,0.838824,0.866913
+Naive Bayes,Todas,Precisao,0.853258,0.839204,0.867199
+Naive Bayes,PCA,F1-score,0.840911,0.827027,0.854445
+Naive Bayes,PCA,Acuracia,0.841288,0.827652,0.855303
+Naive Bayes,PCA,Revocacao,0.841288,0.827519,0.854992
+Naive Bayes,PCA,Precisao,0.842055,0.828327,0.855898
+Naive Bayes,SFS,F1-score,0.882406,0.870313,0.8954
+Naive Bayes,SFS,Acuracia,0.882576,0.870455,0.895455
+Naive Bayes,SFS,Revocacao,0.882576,0.870627,0.895329
+Naive Bayes,SFS,Precisao,0.88296,0.870926,0.895631

@@ -1,0 +1,4 @@
+Conjunto,Caracteristicas,var_smoothing,F1_medio_CV,F1_desvio_CV
+Todas,13,0.01,0.8453,0.0065
+PCA,10,1e-09,0.8339,0.0048
+SFS,6,0.01,0.8772,0.0071

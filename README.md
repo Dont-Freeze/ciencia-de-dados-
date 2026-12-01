@@ -133,3 +133,31 @@ Usa os conjuntos gerados por `preprocess.py` e `dimensionality_reduction.py`
 Saídas em `mlp/`, incluindo o relatório `RELATORIO_MLP.md`. O arquivo
 `mlp/GUIA.md` descreve cada arquivo e como aplicar o mesmo protocolo ao
 Naive Bayes.
+
+## Classificação: Naive Bayes
+
+```bash
+python -m naive_bayes.classificacao_nb
+```
+
+Segue o mesmo protocolo do MLP (`mlp/GUIA.md`) e reutiliza as funções de
+avaliação e de gráficos de `mlp/classificacao_mlp.py`. Usa os mesmos três
+conjuntos (todas as características, componentes do PCA e características do
+SFS), então roda depois de `preprocess.py` e `dimensionality_reduction.py`:
+
+- **Modelo**: `GaussianNB`, que assume que cada característica segue uma
+  distribuição normal dentro de cada classe e que elas são independentes entre
+  si dada a classe.
+- **Calibração**: `GridSearchCV` com validação cruzada estratificada de 5 folds
+  (`random_state=42`), somente no treino, maximizando o F1 macro. Grade:
+  `var_smoothing` em 1e-9, 1e-7, 1e-5, 1e-3, 1e-2, 1e-1 e 1 (7 combinações).
+- **Estimação**: holdout; o modelo retreinado com o melhor `var_smoothing` faz
+  uma única predição no teste. Métricas: acurácia e precisão, revocação e F1
+  com média macro.
+- **Barras de erro**: intervalo de confiança de 95% por bootstrap no teste, com
+  os mesmos índices de reamostragem do MLP (comparação pareada).
+
+Saídas em `naive_bayes/`, incluindo o relatório `RELATORIO_NB.md`, as
+predições no teste e o gráfico `plots/metricas_comparacao.png`, que coloca MLP
+e Naive Bayes lado a lado (lê `mlp/metricas_teste.csv`, então rode o MLP antes
+para gerá-lo).
