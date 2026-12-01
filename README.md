@@ -111,3 +111,25 @@ Usa os dados gerados por `preprocess.py` (Aulas 08a e 08b):
 
 Saídas em `dimensionality_reduction/`, incluindo o relatório
 `RELATORIO_REDUCAO_DIMENSIONALIDADE.md`.
+
+## Classificação: MLP
+
+```bash
+python -m mlp.classificacao_mlp
+```
+
+Usa os conjuntos gerados por `preprocess.py` e `dimensionality_reduction.py`
+(todas as características, componentes do PCA e características do SFS):
+
+- **Calibração**: `GridSearchCV` com validação cruzada estratificada de 5 folds,
+  somente no treino, maximizando o F1 macro. Grade: `hidden_layer_sizes`,
+  `learning_rate_init`, `activation` e `alpha` (135 combinações).
+- **Estimação**: holdout; o modelo retreinado com os melhores hiperparâmetros
+  faz uma única predição no teste. Métricas: acurácia e precisão, revocação e
+  F1 com média macro.
+- **Barras de erro**: intervalo de confiança de 95% por bootstrap no teste
+  (1000 reamostragens com semente fixa, reutilizáveis por outros modelos).
+
+Saídas em `mlp/`, incluindo o relatório `RELATORIO_MLP.md`. O arquivo
+`mlp/GUIA.md` descreve cada arquivo e como aplicar o mesmo protocolo ao
+Naive Bayes.
